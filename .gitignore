@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+backend/__pycache__/
+backend/vendor/__pycache__/
+
+# Build output
+dist/
+
+# Environment variables (secrets)
+backend/.env
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Data files
+Bearing_part.xlsx
+backend/vendor/*.xlsx
+
+# Python
+*.pyc
+__pycache__/
+backend/.venv/
+
+# Docker
+docker/db-init/01-schema-data.sql
+
+# Internal
+plans/
+.claude/
+
+# Test images
+pic*.png
+sample_image.jpg
+
+# Data in backend (deployed separately)
+backend/Bearing_part.xlsx

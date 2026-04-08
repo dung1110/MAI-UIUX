@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  # PostgreSQL database
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: product_search
+      POSTGRES_USER: minio
+      POSTGRES_PASSWORD: ${DB_PASS:-Minio2024}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/db-init:/docker-entrypoint-initdb.d
+    ports:
+      - "${DB_PORT:-5433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U minio -d product_search"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Flask backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: product_search
+      DB_USER: minio
+      DB_PASS: ${DB_PASS:-Minio2024}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+    ports:
+      - "5566:5566"
+
+  # Nginx frontend + reverse proxy
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${APP_PORT:-80}:80"
+
+volumes:
+  pgdata:

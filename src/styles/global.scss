@@ -1,0 +1,370 @@
+@use "variables" as *;
+
+// ─── CSS Custom Properties ──────────────────────────────────────────────────
+
+// ─── Dark theme (default — Industrial AI: deep navy + blue) ─────────────────
+:root,
+[data-theme="dark"] {
+  --app-bg: #{$app-bg};
+  --app-sidebar: #{$app-sidebar};
+  --app-sidebar-active: #{$app-sidebar-active};
+  --panel-bg: #{$panel-bg};
+  --panel-border: #{$panel-border};
+  --accent: #{$accent};
+  --accent-hover: #{$accent-hover};
+  --accent-muted: #{$accent-muted};
+  --chat-user-bg: #{$chat-user-bg};
+  --chat-assistant-bg: #{$chat-assistant-bg};
+  --chat-assistant-border: #{$chat-assistant-border};
+  --composer-bg: #{$composer-bg};
+  --text-primary: #{$text-primary};
+  --text-secondary: #{$text-secondary};
+  --text-muted: #{$text-muted};
+  --sidebar-text: #f0f4f8;
+  --sidebar-text-sec: rgba(148, 163, 184, 0.7);
+  --sidebar-text-muted: rgba(148, 163, 184, 0.5);
+  --col-bg: rgba(11, 18, 35, 0.6);
+  --col-header-bg: rgba(11, 18, 35, 0.8);
+  --greeting-text: #f0f4f8;
+  --greeting-text-sec: #8e9bae;
+  --online-dot: #3b82f6;
+  --card-bg: rgba(11, 18, 35, 0.80);
+  --card-border: rgba(59, 130, 246, 0.12);
+  --card-shadow: 0 8px 40px rgba(0, 0, 0, 0.5), 0 2px 12px rgba(0, 0, 0, 0.25);
+  --card-elevated-bg: linear-gradient(
+    165deg,
+    rgba(14, 24, 44, 0.94) 0%,
+    rgba(8, 14, 28, 0.96) 100%
+  );
+  --card-elevated-border: rgba(59, 130, 246, 0.15);
+  --card-elevated-shadow:
+    0 8px 36px -8px rgba(59, 130, 246, 0.10),
+    0 2px 16px rgba(0, 0, 0, 0.45);
+  --card-elevated-shadow-hover:
+    0 14px 48px -10px rgba(59, 130, 246, 0.18),
+    0 6px 22px rgba(0, 0, 0, 0.55);
+  --btn-bg: rgba(59, 130, 246, 0.06);
+  --btn-border: rgba(59, 130, 246, 0.12);
+  --btn-text: #8e9bae;
+  --btn-hover-bg: rgba(59, 130, 246, 0.12);
+  --btn-hover-border: rgba(59, 130, 246, 0.25);
+  --btn-hover-text: #f0f4f8;
+  --gradient-from: #2563eb;
+  --gradient-to: #1d4ed8;
+  --gradient-btn-from: #2563eb;
+  --gradient-btn-to: #1d4ed8;
+  --gradient-active-from: #3b82f6;
+  --gradient-active-to: #2563eb;
+  --shadow-color: rgba(37, 99, 235, 0.2);
+  --inset-border: rgba(59, 130, 246, 0.06);
+  --scrollbar-thumb: rgba(59, 130, 246, 0.15);
+  --scrollbar-hover: rgba(59, 130, 246, 0.3);
+}
+
+// ─── System theme — Neon blue glass ─────────────────────────────────────────
+[data-theme="system"] {
+  --app-bg: #060b14;
+  --app-sidebar: rgba(12, 20, 38, 0.78);
+  --app-sidebar-active: rgba(59, 130, 246, 0.14);
+  --panel-bg: rgba(12, 20, 38, 0.62);
+  --panel-border: rgba(255, 255, 255, 0.055);
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --accent-muted: rgba(96, 165, 250, 0.18);
+  --chat-user-bg: linear-gradient(
+    135deg,
+    #3b82f6 0%,
+    #2563eb 55%,
+    #1d4ed8 100%
+  );
+  --chat-assistant-bg: rgba(12, 20, 38, 0.72);
+  --chat-assistant-border: rgba(255, 255, 255, 0.06);
+  --composer-bg: rgba(8, 14, 26, 0.88);
+  --text-primary: #ffffff;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --sidebar-text: #f8fafc;
+  --sidebar-text-sec: rgba(148, 163, 184, 0.85);
+  --sidebar-text-muted: #64748b;
+  --col-bg: rgba(12, 20, 38, 0.48);
+  --col-header-bg: rgba(16, 26, 46, 0.72);
+  --greeting-text: #ffffff;
+  --greeting-text-sec: #94a3b8;
+  --online-dot: #22d3ee;
+  --card-bg: rgba(16, 26, 46, 0.65);
+  --card-border: rgba(59, 130, 246, 0.12);
+  --card-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.5),
+    0 4px 16px rgba(0, 0, 0, 0.35);
+  --card-elevated-bg: linear-gradient(
+    165deg,
+    rgba(18, 30, 52, 0.92) 0%,
+    rgba(10, 16, 32, 0.94) 100%
+  );
+  --card-elevated-border: rgba(59, 130, 246, 0.22);
+  --card-elevated-shadow:
+    0 12px 40px -8px rgba(37, 99, 235, 0.28),
+    0 4px 20px rgba(0, 0, 0, 0.45);
+  --card-elevated-shadow-hover:
+    0 18px 56px -10px rgba(59, 130, 246, 0.35),
+    0 8px 28px rgba(0, 0, 0, 0.5);
+  --btn-bg: rgba(255, 255, 255, 0.045);
+  --btn-border: rgba(255, 255, 255, 0.07);
+  --btn-text: #94a3b8;
+  --btn-hover-bg: rgba(59, 130, 246, 0.1);
+  --btn-hover-border: rgba(59, 130, 246, 0.22);
+  --btn-hover-text: #e2e8f0;
+  --gradient-from: #3b82f6;
+  --gradient-to: #2563eb;
+  --gradient-btn-from: rgba(18, 34, 62, 0.95);
+  --gradient-btn-to: rgba(12, 22, 44, 0.98);
+  --gradient-active-from: #22d3ee;
+  --gradient-active-to: #06b6d4;
+  --shadow-color: rgba(37, 99, 235, 0.38);
+  --inset-border: rgba(255, 255, 255, 0.06);
+  --scrollbar-thumb: rgba(59, 130, 246, 0.22);
+  --scrollbar-hover: rgba(59, 130, 246, 0.4);
+}
+
+// ─── Light theme — Clean white + blue accent ────────────────────────────────
+[data-theme="light"] {
+  --app-bg: #f7f9fc;
+  --app-sidebar: rgba(255, 255, 255, 0.72);
+  --app-sidebar-active: rgba(59, 130, 246, 0.1);
+  --panel-bg: rgba(255, 255, 255, 0.68);
+  --panel-border: rgba(15, 23, 42, 0.06);
+
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-muted: rgba(37, 99, 235, 0.14);
+
+  --chat-user-bg: linear-gradient(
+    135deg,
+    #3b82f6 0%,
+    #2563eb 50%,
+    #1d4ed8 100%
+  );
+  --chat-assistant-bg: rgba(255, 255, 255, 0.62);
+  --chat-assistant-border: rgba(15, 23, 42, 0.07);
+  --composer-bg: rgba(255, 255, 255, 0.58);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --sidebar-text: #0f172a;
+  --sidebar-text-sec: #64748b;
+  --sidebar-text-muted: #94a3b8;
+
+  --col-bg: rgba(255, 255, 255, 0.42);
+  --col-header-bg: rgba(255, 255, 255, 0.55);
+  --greeting-text: #0f172a;
+  --greeting-text-sec: #475569;
+  --online-dot: #06b6d4;
+
+  --card-bg: rgba(255, 255, 255, 0.72);
+  --card-border: rgba(15, 23, 42, 0.06);
+  --card-shadow:
+    0 8px 40px rgba(37, 99, 235, 0.08), 0 2px 8px rgba(15, 23, 42, 0.04);
+  --card-elevated-bg: rgba(255, 255, 255, 0.78);
+  --card-elevated-border: rgba(59, 130, 246, 0.18);
+  --card-elevated-shadow:
+    0 8px 32px -6px rgba(37, 99, 235, 0.16),
+    0 2px 8px rgba(0, 0, 0, 0.06);
+  --card-elevated-shadow-hover:
+    0 12px 40px -8px rgba(37, 99, 235, 0.22),
+    0 4px 12px rgba(0, 0, 0, 0.08);
+
+  --btn-bg: rgba(255, 255, 255, 0.92);
+  --btn-border: rgba(15, 23, 42, 0.08);
+  --btn-text: #475569;
+  --btn-hover-bg: rgba(59, 130, 246, 0.08);
+  --btn-hover-border: rgba(59, 130, 246, 0.22);
+  --btn-hover-text: #1d4ed8;
+
+  --gradient-from: #3b82f6;
+  --gradient-to: #1d4ed8;
+  --gradient-btn-from: #3b82f6;
+  --gradient-btn-to: #1d4ed8;
+  --gradient-active-from: #0891b2;
+  --gradient-active-to: #0e7490;
+
+  --shadow-color: rgba(37, 99, 235, 0.22);
+  --inset-border: rgba(255, 255, 255, 0.9);
+  --scrollbar-thumb: rgba(59, 130, 246, 0.22);
+  --scrollbar-hover: rgba(59, 130, 246, 0.36);
+}
+
+// ─── Tailwind Layers ─────────────────────────────────────────────────────────
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+// ─── Base Reset ──────────────────────────────────────────────────────────────
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#root {
+  min-height: 100%;
+}
+
+body {
+  background-color: var(--app-bg);
+  color: var(--text-primary);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Product cards — theme-aware elevated surface (glass + glow)
+.card-shell--elevated {
+  background: var(--card-elevated-bg);
+  border: 1px solid var(--card-elevated-border);
+  box-shadow: var(--card-elevated-shadow);
+  backdrop-filter: blur(28px);
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+.card-shell--elevated:hover {
+  box-shadow: var(--card-elevated-shadow-hover);
+  transform: translateY(-4px);
+}
+
+// App root
+.app-shell {
+  background-color: var(--app-bg);
+}
+
+[data-theme="light"] .app-shell {
+  background-image:
+    radial-gradient(
+      ellipse 78% 58% at 50% 28%,
+      rgba(59, 130, 246, 0.12) 0%,
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse 52% 44% at 94% 86%,
+      rgba(6, 182, 212, 0.10) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse 42% 36% at 6% 72%,
+      rgba(59, 130, 246, 0.08) 0%,
+      transparent 45%
+    );
+}
+
+[data-theme="system"] .app-shell {
+  background-image:
+    radial-gradient(
+      ellipse 72% 52% at 18% 22%,
+      rgba(37, 99, 235, 0.14) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 58% 48% at 88% 78%,
+      rgba(6, 182, 212, 0.06) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse 44% 40% at 72% 12%,
+      rgba(59, 130, 246, 0.08) 0%,
+      transparent 42%
+    );
+}
+
+// ─── Scrollbar Styling ───────────────────────────────────────────────────────
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-hover);
+}
+
+// ─── Highlight.js Code Block Theme ───────────────────────────────────────────
+@import "highlight.js/styles/github-dark.css";
+
+// ════════════════════════════════════════════════════════════════════════════════
+// Landing M.AI — Industrial AI blue theme
+// ════════════════════════════════════════════════════════════════════════════════
+
+:root,
+[data-theme="dark"],
+[data-theme="system"],
+[data-theme="light"] {
+  --landing-bg:          #060b14;
+  --landing-accent:       #60a5fa;
+  --landing-accent-dark:  #2563eb;
+  --landing-glow-deep:    #1e3a5f;
+  --landing-sphere-from:   #0c2d5a;
+  --landing-sphere-to:    #60a5fa;
+}
+
+// ─── Keyframes ────────────────────────────────────────────────────────────────
+
+@keyframes mai-sphere-float {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50%       { transform: translateY(-14px) scale(1.018); }
+}
+
+@keyframes mai-sphere-glow {
+  0%, 100% { opacity: 0.55; transform: scale(1.08) translateZ(0); }
+  50%       { opacity: 0.85; transform: scale(1.13) translateZ(0); }
+}
+
+@keyframes mai-sphere-pulse {
+  0%, 100% { opacity: 0.6; transform: scale(1) translateZ(0); }
+  50%       { opacity: 0.9; transform: scale(1.04) translateZ(0); }
+}
+
+@keyframes mai-sparkle-pulse {
+  0%, 100% { opacity: var(--sparkle-base, 0.3); transform: scale(1); }
+  50%       { opacity: calc(var(--sparkle-base, 0.3) * 0.35); transform: scale(0.6); }
+}
+
+// ─── Landing animation utility classes ───────────────────────────────────────
+
+.animate-sphere-float {
+  animation: mai-sphere-float 10s ease-in-out infinite;
+}
+
+.animate-sphere-glow {
+  animation: mai-sphere-glow 8s ease-in-out infinite;
+}
+
+.animate-sphere-pulse {
+  animation: mai-sphere-pulse 12s ease-in-out infinite;
+}
+
+.animate-sparkle-pulse {
+  animation: mai-sparkle-pulse 3s ease-in-out infinite;
+}
+
+// ─── Reduced-motion overrides ─────────────────────────────────────────────────
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sphere-float,
+  .animate-sphere-glow,
+  .animate-sphere-pulse,
+  .animate-sparkle-pulse {
+    animation: none;
+  }
+}

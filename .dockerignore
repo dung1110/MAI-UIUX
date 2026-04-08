@@ -1,0 +1,10 @@
+node_modules
+dist
+.git
+*.log
+backend/__pycache__
+backend/vendor/__pycache__
+backend/.env
+plans
+.claude
+*.pyc
